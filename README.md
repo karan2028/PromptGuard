@@ -19,7 +19,7 @@ Accounts and chat history are stored in `instance/users.sqlite3`. Passwords are 
 
 The app works without a provider for document scans, the firewall sandbox, analytics and lab. For live chat, use **API connection**, select OpenAI, Google Gemini, or Anthropic, enter an available model ID and your own provider key, and use **Connect & test**. Model listing and connection tests make actual provider calls; costs, quota, and network access apply. Provider keys entered in the connection form remain in process memory, not in a database or browser storage. Do not type a key into chat, where messages are saved. Do not paste keys into chat or sample files. Provider key/model access and an internet connection are required; no live credentials were provided for this upgrade.
 
-## Upgrading from the previous version
+## Upgrading from the previous version.
 
 Stop the app and back up your existing `instance/users.sqlite3` (or the file at `PROMPTGUARD_DB`). Replace the application files without deleting or overwriting that database, then restart. The history tables are added automatically and existing accounts remain usable. Chats already lost from the old process-memory-only version cannot be recovered by this update. On Render, mount a persistent disk and keep `PROMPTGUARD_DB` pointing to the same file across deploys; copy the existing account database onto that disk before switching paths if you need to retain those accounts.
 
